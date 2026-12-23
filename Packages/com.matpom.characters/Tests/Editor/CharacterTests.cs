@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace MatPom.Characters.Editor.Tests
@@ -50,6 +51,47 @@ namespace MatPom.Characters.Editor.Tests
             }
             finally
             {
+                if (!string.IsNullOrEmpty(guid)) AssetDatabase.DeleteAsset(CharacterIntake.Output + "/" + guid);
+                AssetDatabase.DeleteAsset(folder);
+            }
+        }
+
+        [Test]
+        public void DemoGestureIsGenericAndCanBeSampled()
+        {
+            string folder = CharacterIntake.Inbox + "/Test-" + Guid.NewGuid().ToString("N");
+            string guid = null;
+            var scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var prefabPath = CharacterIntake.PrepareDemoAsset(folder);
+                var clipPath = Path.GetDirectoryName(prefabPath).Replace('\\', '/') + "/Gesture.anim";
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+                Assert.IsNotNull(prefab);
+                Assert.IsNotNull(clip);
+                guid = AssetDatabase.AssetPathToGUID(clipPath);
+                Assert.IsFalse(clip.humanMotion);
+                Assert.IsFalse(prefab.GetComponent<Animator>().applyRootMotion);
+                Assert.IsNull(prefab.GetComponent<Animator>().runtimeAnimatorController);
+                Assert.IsEmpty(prefab.GetComponentsInChildren<Collider>(true));
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                Assert.IsNotNull(instance);
+                var pivot = instance.transform.Find("GesturePivot");
+                Assert.IsNotNull(pivot);
+                clip.SampleAnimation(instance, 0);
+                var initial = pivot.localRotation;
+                clip.SampleAnimation(instance, .6f);
+                Assert.Greater(Quaternion.Angle(initial, pivot.localRotation), 30f);
+                var hash = AssetDatabase.GetAssetDependencyHash(clipPath).ToString();
+                var catalog = AssetDatabase.LoadAssetAtPath<CharacterCatalog>(
+                    CharacterIntake.Output + "/" + guid + "/" + hash + "/Catalog.asset");
+                Assert.IsNotNull(catalog);
+                Assert.AreEqual(clip, catalog.clips[0]);
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
                 if (!string.IsNullOrEmpty(guid)) AssetDatabase.DeleteAsset(CharacterIntake.Output + "/" + guid);
                 AssetDatabase.DeleteAsset(folder);
             }

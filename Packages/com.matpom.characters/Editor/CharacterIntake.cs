@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 namespace MatPom.Characters.Editor
@@ -87,6 +89,101 @@ namespace MatPom.Characters.Editor
             Debug.Log($"[Character Intake] Prepared: {created}; existing: {skipped}; failed: {failed}; output: {Output}");
             if (failed > 0 && Application.isBatchMode)
                 throw new InvalidOperationException("One or more character sources failed.");
+        }
+
+
+        [MenuItem("Tools/Characters/Prepare Demo")]
+        public static void PrepareDemo()
+        {
+            Debug.Log("[Character Demo] " + PrepareDemoAsset());
+        }
+
+        // Generic mannequin used solely for authoring a visual gesture, never an Avatar.
+        public static string PrepareDemoAsset(string demoFolder = Inbox + "/MatPomDemo")
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Prepare the demo in Edit Mode.");
+            if (string.IsNullOrEmpty(demoFolder) || !demoFolder.StartsWith(Inbox + "/", StringComparison.Ordinal) ||
+                demoFolder.Split('/').Any(s => string.IsNullOrEmpty(s) || s == "." || s == "..") ||
+                demoFolder.Contains("\\"))
+                throw new ArgumentException("Choose a local demo folder under Assets/CharacterInbox.");
+            EnsureFolder(demoFolder);
+            string folder = demoFolder + "/" + Guid.NewGuid().ToString("N");
+            EnsureFolder(folder);
+            string prefabPath = folder + "/Mannequin.prefab";
+            string clipPath = folder + "/Gesture.anim";
+            var scene = EditorSceneManager.NewPreviewScene();
+            GameObject root = null;
+            AnimationClip clip = null;
+            try
+            {
+                root = new GameObject("StudioMannequin");
+                SceneManager.MoveGameObjectToScene(root, scene);
+                root.AddComponent<Animator>().applyRootMotion = false;
+                AddPrimitive(root.transform, scene, PrimitiveType.Capsule,
+                    "Torso", new Vector3(0, 1.07f, 0), new Vector3(.35f, .34f, .24f));
+                AddPrimitive(root.transform, scene, PrimitiveType.Sphere,
+                    "Head", new Vector3(0, 1.57f, 0), Vector3.one * .28f);
+                AddPrimitive(root.transform, scene, PrimitiveType.Capsule,
+                    "LeftLeg", new Vector3(-.12f, .37f, 0), new Vector3(.15f, .34f, .15f));
+                AddPrimitive(root.transform, scene, PrimitiveType.Capsule,
+                    "RightLeg", new Vector3(.12f, .37f, 0), new Vector3(.15f, .34f, .15f));
+                AddPrimitive(root.transform, scene, PrimitiveType.Capsule,
+                    "LeftArm", new Vector3(-.30f, 1.04f, 0), new Vector3(.12f, .28f, .12f));
+                var pivot = new GameObject("GesturePivot");
+                SceneManager.MoveGameObjectToScene(pivot, scene);
+                pivot.transform.SetParent(root.transform, false);
+                pivot.transform.localPosition = new Vector3(.30f, 1.35f, 0);
+                AddPrimitive(pivot.transform, scene, PrimitiveType.Capsule,
+                    "RightArm", new Vector3(0, -.25f, 0), new Vector3(.12f, .28f, .12f));
+                if (!PrefabUtility.SaveAsPrefabAsset(root, prefabPath))
+                    throw new IOException("Cannot save the demo mannequin.");
+                clip = new AnimationClip { name = "Gesture", frameRate = 30 };
+                float[] times = { 0, .6f, 1.2f, 1.8f, 2.4f };
+                float[] angles = { 0, 65, 38, 65, 0 };
+                var curves = new AnimationCurve[4];
+                var bindings = new EditorCurveBinding[4];
+                string[] components = { "x", "y", "z", "w" };
+                for (int j = 0; j < 4; j++)
+                {
+                    var keys = new Keyframe[times.Length];
+                    for (int i = 0; i < times.Length; i++)
+                    {
+                        Quaternion rotation = Quaternion.Euler(0, 0, angles[i]);
+                        keys[i] = new Keyframe(times[i], rotation[j]);
+                    }
+                    curves[j] = new AnimationCurve(keys);
+                    bindings[j] = EditorCurveBinding.FloatCurve("GesturePivot", typeof(Transform),
+                        "m_LocalRotation." + components[j]);
+                }
+                AnimationUtility.SetEditorCurves(clip, bindings, curves);
+                clip.EnsureQuaternionContinuity();
+                AssetDatabase.CreateAsset(clip, clipPath);
+                Prepare(clipPath);
+                return prefabPath;
+            }
+            finally
+            {
+                try
+                {
+                    if (root) UnityEngine.Object.DestroyImmediate(root);
+                    if (clip && !AssetDatabase.Contains(clip)) UnityEngine.Object.DestroyImmediate(clip);
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+        }
+
+        static void AddPrimitive(Transform parent, Scene scene, PrimitiveType type, string name,
+            Vector3 position, Vector3 scale)
+        {
+            var part = GameObject.CreatePrimitive(type);
+            SceneManager.MoveGameObjectToScene(part, scene);
+            part.name = name;
+            part.transform.SetParent(parent, false);
+            part.transform.localPosition = position;
+            part.transform.localScale = scale;
+            var collider = part.GetComponent<Collider>();
+            if (collider) UnityEngine.Object.DestroyImmediate(collider);
         }
 
         static void EnsureFolder(string path)
