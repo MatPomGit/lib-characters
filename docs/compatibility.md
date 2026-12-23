@@ -1,9 +1,3 @@
-# Macierz zgodności
+# Zgodność
 
-Dokumentuj tylko testy **rzeczywiście wykonane**. Rozdziel `SUPPORTED`, `EXPERIMENTAL`, `UNSUPPORTED`, `NOT_RUN`.
-
-| Środowisko | Wersja | Test / artefakt | Status |
-| --- | --- | --- | --- |
-| REPLACE_PLATFORM | REPLACE_VERSION | brak | NOT_RUN |
-
-Uwzględnij OS, runtime, urządzenie, GPU/CPU, Unity URP/HDRP, Web i Android, jeżeli dotyczą.
+Unity Editor 6000.7, Windows: NOT_RUN. Wbudowane API Mecanim; bez dodatkowych pakietów. ModelImporter i .anim są jedynymi typami obsługiwanymi. Inne wersje i platformy Player poza zakresem walidacji.

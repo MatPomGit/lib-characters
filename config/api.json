@@ -1,11 +1,23 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
+  "name": "com.matpom.characters",
   "api_version": "0.1.0",
   "stability": "experimental",
-  "public_entrypoints": [],
-  "serialization_contracts": [],
+  "public_entrypoints": [
+    "MatPom.Characters.Editor.CharacterCatalog",
+    "MatPom.Characters.Editor.CharacterIntake.PrepareInbox",
+    "MatPom.Characters.Editor.CharacterIntake.Prepare",
+    "MatPom.Characters.Editor.CharacterIntake.FindSources",
+    "MatPom.Characters.Editor.CharacterIntake.MissingRequiredBones",
+    "MatPom.Characters.Editor.CharacterIntake.Report"
+  ],
+  "serialization_contracts": [
+    "CharacterCatalog asset referencing original Avatar and AnimationClip",
+    "character.json schema 1 with source and catalog dependency hashes"
+  ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Unity Editor 6000.7"
+  ]
 }
