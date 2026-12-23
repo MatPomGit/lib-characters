@@ -1,7 +1,3 @@
-# ADR-0001: kanoniczny właściciel komponentu
+# ADR-0001: jeden pakiet UPM
 
-Status: proposed
-
-Decyzja: repozytorium przechowuje oryginalny kod oraz aktualne publiczne kontrakty. Repozytoria manuskryptowe odwołują się do niego przez wersjonowane zależności.
-
-Konsekwencje: brak dublowania kodu, konieczność kontroli kompatybilności i niezmiennych wydań.
+Kanoniczny pakiet ewidencji postaci i animacji jest niezależny od studia i ogólnego importera zasobów. Konsument instaluje przypięty Git SHA. Wyłącznie lokalne metadane i referencje do istniejących assetów.

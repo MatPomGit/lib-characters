@@ -1,6 +1,3 @@
-# Zależności i łańcuch dostaw
+# Zależności
 
-Zapisz każdy runtime, SDK, manager pakietów, licencję, pakiet i przypiętą wersję/SHA/digest. Plik blokady odpowiedni do platformy jest częścią projektu produkcyjnego.
-Repozytoria prywatne i Github Packages mają odrębne reguły uwierzytelniania. Dostęp GitHub App do kodu nie oznacza automatycznego dostępu do prywatnych pakietów.
-Repozytoria nadrzędne `arc-*` powinny odczytywać zdalny HEAD każdej zależności w trybie audytu bieżącego, ale odtwarzać badanie `msc-*` na historycznie przypiętych wersjach.
-Wymagana osobna weryfikacja licencji SDK, modeli i assetów, także Unity oraz rozszerzeń natywnych.
+Unity Editor 6000.7, bez dodatkowych pakietów. [Avatar](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/avatar), [HumanDescription](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/humandescription), [HumanTrait](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/HumanTrait.html), [AnimationClip](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/animationclip). Licencje modeli, animacji i Unity mają odrębne warunki. Brak automatycznego pobierania treści.

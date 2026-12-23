@@ -1,0 +1,13 @@
+{
+  "name": "MatPom.Characters.Editor.Tests",
+  "references": [
+    "MatPom.Characters.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

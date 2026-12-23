@@ -1,0 +1,12 @@
+{
+  "name": "com.matpom.characters",
+  "version": "0.1.0",
+  "displayName": "MatPom Characters",
+  "description": "Read-only artistic humanoid Avatar and animation intake for Unity Editor.",
+  "unity": "6000.7",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Mateusz Pomianek"
+  },
+  "dependencies": {}
+}
