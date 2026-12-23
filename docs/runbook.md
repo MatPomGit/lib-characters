@@ -7,3 +7,7 @@
 5. Windows: `& $UnityExe -batchmode -quit -projectPath $ProjectPath -executeMethod MatPom.Characters.Editor.CharacterIntake.PrepareInbox -logFile $LogPath`. Nie uruchamiaj podczas Play Mode.
 
 Powtórne uruchomienie pomija zgodne wyniki; modyfikacja źródła daje nowy katalog, niespójny wynik wymaga ręcznego odbioru. Odbiór: czysty import Unity, testy EditMode, neutralny klip .anim, licencjonowany model humanoidalny, faktyczna ocena mapowania, retargetingu i animacji. NOT_RUN.
+
+## Przykład bez pobierania postaci
+
+Tools > Characters > Prepare Demo albo `-executeMethod MatPom.Characters.Editor.CharacterIntake.PrepareDemo` tworzy Mannequin.prefab i Gesture.anim w nowym folderze Assets/CharacterInbox/MatPomDemo/GUID; raport i katalog klipu zapisuje standardowy CharacterIntake. Wstaw prefab do sceny, przypisz klip do ścieżki Animation Track w Timeline z jego Animator. Klip 2,4 s ma identyczną pozycję początkową i końcową; bez kontrolera i automatycznego odtwarzania. Manekin z brył jest wyłącznie ilustracją Generic, nie posiada Avatar ani skórkowania, a klip jest przeznaczony dla konkretnej hierarchii. Nie wymaga praw do zasobów zewnętrznych. Kolejne wywołania generują osobne foldery; nie nadpisują poprzednich.

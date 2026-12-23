@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "com.matpom.characters",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "MatPom.Characters.Editor.CharacterCatalog",
@@ -9,7 +9,9 @@
     "MatPom.Characters.Editor.CharacterIntake.Prepare",
     "MatPom.Characters.Editor.CharacterIntake.FindSources",
     "MatPom.Characters.Editor.CharacterIntake.MissingRequiredBones",
-    "MatPom.Characters.Editor.CharacterIntake.Report"
+    "MatPom.Characters.Editor.CharacterIntake.Report",
+    "MatPom.Characters.Editor.CharacterIntake.PrepareDemo",
+    "MatPom.Characters.Editor.CharacterIntake.PrepareDemoAsset"
   ],
   "serialization_contracts": [
     "CharacterCatalog asset referencing original Avatar and AnimationClip",

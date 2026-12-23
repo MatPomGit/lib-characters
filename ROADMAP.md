@@ -49,3 +49,5 @@ Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evi
 ## Najbliższe prace
 
 M2–M3: import, testy EditMode, katalog klipu .anim i legalnego modelu humanoidalnego. M4–M5: test odbiorcy unity-studio, podgląd retargetingu, ocena licencji. M6–M7: niezależny review i autoryzowane wydanie. Testy Unity oczekują na wykonanie.
+
+Odbiór przykładu: Prepare Demo, próbka ruchu Generic, przypięcie Timeline i kontrola katalogu; retargeting modelu Humanoid odrębnym etapem.
