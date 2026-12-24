@@ -6,7 +6,7 @@
 4. W Timeline lub Animator przypisz jawnie role klipów (np. idle, walk, run, gest). Nie wnioskuj o typie animacji po nazwie. Ruch artystyczny ustaw ręcznie, bez generowania zachowań i nawigacji. Do przygotowania neutralnego prefabu źródła użyj osobnego lib-assets.
 5. Windows: `& $UnityExe -batchmode -quit -projectPath $ProjectPath -executeMethod MatPom.Characters.Editor.CharacterIntake.PrepareInbox -logFile $LogPath`. Nie uruchamiaj podczas Play Mode.
 
-Powtórne uruchomienie pomija zgodne wyniki; modyfikacja źródła daje nowy katalog, niespójny wynik wymaga ręcznego odbioru. Odbiór: czysty import Unity, testy EditMode, neutralny klip .anim, licencjonowany model humanoidalny, faktyczna ocena mapowania, retargetingu i animacji. NOT_RUN.
+Powtórne uruchomienie pomija zgodne wyniki; modyfikacja źródła daje nowy katalog, niespójny wynik wymaga ręcznego odbioru. Odbiór: czysty import Unity, testy EditMode, neutralny klip .anim, licencjonowany model humanoidalny, faktyczna ocena mapowania, retargetingu i animacji. Odbiór Windows/GPU: NOT_RUN (bazowe testy Linux: PASS, docs/testing.md).
 
 ## Przykład bez pobierania postaci
 
